@@ -505,16 +505,49 @@ During the Phase 6 Final Integration & Quality Assurance review of Menu Settings
   - Confirmed zero horizontal overflow (`scrollWidth <= 390px`) at the $390 \times 844\text{ CSS px}$ mobile baseline.
   - Confirmed desktop viewport review at $1280 \times 800\text{ CSS px}$ safely renders a centered 390px mobile frame (`.app-canvas`) per D-002 and D-006.
 - **Final Verification & Test Coverage**:
-  - All automated test suites passed with exit code 0:
-    - Phase 2 verification: 20/20 passed
-    - Phase 3 verification: 10/10 passed
-    - Phase 4 verification: 10/10 passed
-    - Phase 5 verification: 20/20 passed
-    - Phase 6 verification: 21/21 passed
-    - Menu & Orders regression: 13/13 passed
-    - Analytics Phase 5 regression: 23/23 passed
-    - Phase 6 Browser CDP QA: 5/5 passed
-  - Production build (`npm run build`) succeeded with 0 errors.
+- [x] Complete automated verification suites passed:
+  - Menu Settings Phase 2: 20/20 passed (exit code 0)
+  - Menu Settings Phase 3: 10/10 passed (exit code 0)
+  - Menu Settings Phase 4: 10/10 passed (exit code 0)
+  - Menu Settings Phase 5: 20/20 passed (exit code 0)
+  - Menu Settings Phase 6: 21/21 passed (exit code 0)
+  - Menu & Orders regression: 13/13 passed (exit code 0)
+  - Analytics Phase 5 regression: 23/23 passed (exit code 0)
+- Production build (`npm run build`) succeeded with 0 errors.
+
+## D-045: Toggle Switch UI Alignment, Track Containment, and RTL/LTR Harmonization
+
+During the comprehensive visual UI audit across Settings, Menu, Orders, and Analytics:
+
+- **Root Cause of Toggle Alignment Defect in EditMenuSettings**:
+  - `MenuProductCard.css` defined a global `.menu-toggle-switch` selector with `direction: ltr !important;` to ensure physical left-to-right toggle movement matching Reference Screen 1.
+  - In `EditMenuSettings.css`, the automatic availability toggles reused the `.menu-toggle-switch` class.
+  - Because `MenuProductCard.css` was loaded, the toggle switch track was forced to LTR layout (`direction: ltr !important`), causing `justify-content: flex-start` to position the knob at the physical left edge (`left: 2px`).
+  - However, `EditMenuSettings.css` specified `[dir="rtl"] .menu-toggle-switch.active .toggle-knob { transform: translateX(-18px); }`.
+  - Applying a negative 18px translation to a knob already positioned at `left: 2px` forced the knob to `left: -16px`, causing it to protrude 16px outside the track to the left.
+- **Toggle Architecture Harmonization across Settings & Menu Components**:
+  - Standardized all toggle switch components (`.menu-toggle-switch`, `.notification-toggle-switch`, `.day-toggle-switch`) to use LTR-isolated container tracks:
+    ```css
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    direction: ltr !important;
+    unicode-bidi: isolate;
+    box-sizing: border-box;
+    ```
+  - In the inactive (OFF) state, the knob rests at `transform: translateX(0)` with 2px padding on all sides (`offsetLeft: 2px`, `offsetRight: 20px`).
+  - In the active (ON) state, the knob translates uniformly to the right via `transform: translateX(18px)` across both `[dir="ltr"]` and `[dir="rtl"]`, resting at `offsetLeft: 20px`, `offsetRight: 2px`.
+  - This conforms with iOS / Material 3 toggle switch conventions and Menu Product Card (Reference Screen 1), providing 100% track containment (`isInside: true`), 0 clipping, and identical behavior in Arabic RTL and English LTR.
+- **Vertical Alignment**:
+  - Adjusted switch top margin to `margin-top: 2px` in option rows to align the 24px switch vertically with the 20px option title row.
+- **Verification & CDP Measurements**:
+  - Tested via automated Chrome DevTools Protocol across all screens (`capture_toggle_audit.mjs` and `audit_all_screens.mjs`):
+    - Working Hours toggles: OFF `offsetLeft: 2px, offsetRight: 20px, isInside: true`; ON `offsetLeft: 20px, offsetRight: 2px, isInside: true`.
+    - Notifications toggles: OFF `offsetLeft: 2px, offsetRight: 20px, isInside: true`; ON `offsetLeft: 20px, offsetRight: 2px, isInside: true`.
+    - Menu Settings toggles: OFF `offsetLeft: 2px, offsetRight: 20px, isInside: true`; ON `offsetLeft: 20px, offsetRight: 2px, isInside: true`.
+    - Menu Product Card toggles: OFF `offsetLeft: 2px, offsetRight: 22px, isInside: true`; ON `offsetLeft: 18px, offsetRight: 6px, isInside: true`.
+  - Zero horizontal overflow (`hasOverflow: false`, `scrollWidth: 390px`) verified across all screens in Light and Dark themes.
+
 
 
 

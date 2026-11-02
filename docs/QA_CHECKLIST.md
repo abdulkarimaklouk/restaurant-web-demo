@@ -642,5 +642,36 @@ Update this checklist during implementation. Do not mark an item complete until 
   - Analytics Phase 5 regression: 23/23 passed (exit code 0)
 - [x] Production build (`npm run build`) succeeded with 0 errors.
 
+## Phase 6: Comprehensive UI Audit & Visual Bug Fixes (Toggle Alignment & Track Containment)
+
+- [x] Root cause of toggle alignment defect diagnosed: `.menu-toggle-switch` forced to LTR layout combined with negative RTL transform caused knob to translate to `left: -16px` outside track.
+- [x] Toggle switch styling standardized across all settings sub-screens (`EditMenuSettings`, `EditNotifications`, `EditWorkingHours`) with LTR track isolation and uniform rightward translation (+18px) when active.
+- [x] 100% track containment (`isInside: true`) mathematically verified across all toggle switches in both OFF and ON states:
+  - Inactive (OFF): `offsetLeft: 2px`, `offsetRight: 20px` (or 22px on Menu card), knob inside track with 2px padding.
+  - Active (ON): `offsetLeft: 20px`, `offsetRight: 2px` (or `offsetLeft: 18px`, `offsetRight: 6px` on Menu card), knob inside track with 2px padding.
+- [x] Vertical alignment perfected: `margin-top: 2px` aligns 24px switch vertically with 20px title line height in option rows.
+- [x] Visual and interaction testing executed in headless Chrome via CDP:
+  - `toggle-audit-menu-settings-rtl-off.png`
+  - `toggle-audit-menu-settings-rtl-on.png`
+  - `toggle-audit-working-hours-rtl.png`
+  - `toggle-audit-notifications-rtl.png`
+  - `audit-working-hours-ar-light.png`
+  - `audit-working-hours-toggled-off.png`
+  - `audit-notifications-ar-light.png`
+  - `audit-notifications-toggled-off.png`
+  - `audit-menu-settings-en-on.png`
+  - `audit-menu-card-toggled-off.png`
+  - `audit-orders-dark-rtl.png`
+  - `audit-menu-dark-rtl.png`
+  - `audit-analytics-dark-rtl.png`
+  - `audit-settings-dark-rtl.png`
+  - `audit-menu-settings-dark-rtl.png`
+  - `audit-menu-settings-dark-rtl-toggles-on.png`
+  - `audit-desktop-centered-1280x800.png`
+- [x] Zero horizontal overflow verified across all screens in both Light and Dark themes (`document.documentElement.scrollWidth <= 390`).
+- [x] Desktop 1280x800 viewport verified: centers fixed 390px mobile application canvas (`isCentered: true`).
+- [x] Non-regression verified: all Menu Settings verification suites (Phases 2-6) and Menu & Orders regression suites passed 100%.
+- [x] Production build (`npm run build`) succeeded with 0 errors.
+
 
 

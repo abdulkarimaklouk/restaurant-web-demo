@@ -247,12 +247,16 @@
   position: relative;
   border: none;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   padding: 2px;
   display: inline-flex;
   align-items: center;
+  justify-content: flex-start;
+  direction: ltr !important;
+  unicode-bidi: isolate;
+  box-sizing: border-box;
   flex-shrink: 0;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 .notification-toggle-switch:focus-visible {
@@ -268,14 +272,15 @@
   background-color: var(--color-primary-dark-hover);
 }
 
-.toggle-knob {
+.notification-toggle-switch .toggle-knob {
   width: 20px;
   height: 20px;
   border-radius: 50%;
   background-color: #ffffff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-  transition: transform 0.2s ease;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
+  transform: translateX(0);
 }
 
 /* LTR switch animation */
@@ -283,9 +288,9 @@
   transform: translateX(18px);
 }
 
-/* RTL switch animation */
+/* RTL switch animation (harmonized LTR-isolated track containment) */
 [dir="rtl"] .notification-toggle-switch.active .toggle-knob {
-  transform: translateX(-18px);
+  transform: translateX(18px);
 }
 
 /* Form Action Buttons */
