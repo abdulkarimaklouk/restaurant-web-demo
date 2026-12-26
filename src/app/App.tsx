@@ -1,9 +1,16 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { MobileAppShell } from '../components/layout/MobileAppShell';
 import { TopHeader } from '../components/layout/TopHeader';
 import { BottomNavigation, NavTab } from '../components/layout/BottomNavigation';
-import { OrdersPage } from '../features/orders/OrdersPage';
+import { OrdersPage, OrderDeepLinkRequest } from '../features/orders/OrdersPage';
+import { OrderSearchDialog } from '../features/orders/components/OrderSearchDialog';
+import { NotificationsCenterDialog } from '../features/notifications/components/NotificationsCenterDialog';
+import {
+  OrderNotificationItem,
+  buildNotificationsFeed,
+  getUnreadNotificationCount,
+} from '../features/notifications/utils/notificationsFeed';
 import { MenuPage } from '../features/menu/MenuPage';
 import { AnalyticsPage } from '../features/analytics/AnalyticsPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
@@ -11,6 +18,7 @@ import { Toast, ToastProps } from '../components/ui/Toast';
 import { useOrderStore } from '../data/mockStore';
 import { useNotificationsStore } from '../data/notificationsStore';
 import { menuSettingsStore } from '../data/menuSettingsStore';
+import { Order, OrderViewTab } from '../types/order';
 import i18n from '../i18n';
 import '../styles/global.css';
 
@@ -37,9 +45,13 @@ export function getNotificationMessage(
 
 export function App() {
   const { t } = useTranslation('common');
-  const { counts } = useOrderStore();
-  const { preferences } = useNotificationsStore();
+  const { orders } = useOrderStore();
+  const { preferences, readIds, markAsRead, markAllAsRead } = useNotificationsStore();
   const [activeTab, setActiveTab] = useState<NavTab>('orders');
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  const [orderDeepLink, setOrderDeepLink] = useState<OrderDeepLinkRequest | null>(null);
+  const [settingsInitialSection, setSettingsInitialSection] = useState<'notifications' | null>(null);
   const [toast, setToast] = useState<{
     message: string;
     type?: ToastProps['type'];
@@ -54,20 +66,64 @@ export function App() {
     }
   }, []);
 
-  const showToast = (message: string, type: ToastProps['type'] = 'info') => {
-    setToast({ message, type });
-  };
+  const notificationsFeed = useMemo(
+    () => buildNotificationsFeed(orders, preferences, readIds),
+    [orders, preferences, readIds]
+  );
+
+  const unreadNotificationsCount = useMemo(
+    () => getUnreadNotificationCount(notificationsFeed),
+    [notificationsFeed]
+  );
+
+  const showToast = useCallback(
+    (message: string, type: ToastProps['type'] = 'info') => {
+      setToast({ message, type });
+    },
+    []
+  );
 
   const handleSearchClick = () => {
-    showToast(t('header.searchNotice'), 'info');
+    setIsNotificationsOpen(false);
+    setIsSearchOpen(true);
   };
 
   const handleNotificationsClick = () => {
-    if (!preferences.newOrdersEnabled) {
-      return;
-    }
-    showToast(getNotificationMessage(counts.pending, (k, o) => String(t(k, o))), 'info');
+    setIsSearchOpen(false);
+    setIsNotificationsOpen(true);
   };
+
+  const handleSelectOrderFromSearch = (order: Order, tab: OrderViewTab) => {
+    setIsSearchOpen(false);
+    setOrderDeepLink({ orderId: order.id, tab });
+    setActiveTab('orders');
+  };
+
+  const handleSelectNotification = (item: OrderNotificationItem) => {
+    markAsRead(item.id);
+    setIsNotificationsOpen(false);
+    setOrderDeepLink({ orderId: item.orderId, tab: item.targetTab });
+    setActiveTab('orders');
+  };
+
+  const handleMarkAllNotificationsRead = () => {
+    markAllAsRead(notificationsFeed.map((item) => item.id));
+    showToast(t('notificationsCenter.markAllReadToast'), 'success');
+  };
+
+  const handleOpenNotificationSettings = () => {
+    setIsNotificationsOpen(false);
+    setSettingsInitialSection('notifications');
+    setActiveTab('settings');
+  };
+
+  const handleConsumeOrderDeepLink = useCallback(() => {
+    setOrderDeepLink(null);
+  }, []);
+
+  const handleConsumeSettingsSection = useCallback(() => {
+    setSettingsInitialSection(null);
+  }, []);
 
   return (
     <MobileAppShell>
@@ -75,20 +131,52 @@ export function App() {
       <TopHeader
         onSearchClick={handleSearchClick}
         onNotificationsClick={handleNotificationsClick}
-        hasNotifications={preferences.newOrdersEnabled && counts.pending > 0}
+        hasNotifications={unreadNotificationsCount > 0}
+        unreadCount={unreadNotificationsCount}
       />
 
       {/* Primary Approved Screens */}
-      {activeTab === 'orders' && <OrdersPage onShowToast={showToast} />}
+      {activeTab === 'orders' && (
+        <OrdersPage
+          onShowToast={showToast}
+          deepLinkRequest={orderDeepLink}
+          onConsumeDeepLink={handleConsumeOrderDeepLink}
+        />
+      )}
       {activeTab === 'menu' && <MenuPage onShowToast={showToast} />}
       {activeTab === 'analytics' && <AnalyticsPage onShowToast={showToast} />}
-      {activeTab === 'settings' && <SettingsPage onShowToast={showToast} />}
+      {activeTab === 'settings' && (
+        <SettingsPage
+          onShowToast={showToast}
+          initialSection={settingsInitialSection}
+          onConsumeInitialSection={handleConsumeSettingsSection}
+        />
+      )}
 
       {/* Full-width Edge-to-Edge Bottom Navigation */}
       <BottomNavigation
         activeTab={activeTab}
         onTabChange={setActiveTab}
         onShowNotice={(msg) => showToast(msg, 'info')}
+      />
+
+      {/* Instant Orders Search Modal */}
+      <OrderSearchDialog
+        isOpen={isSearchOpen}
+        orders={orders}
+        onClose={() => setIsSearchOpen(false)}
+        onSelectOrder={handleSelectOrderFromSearch}
+      />
+
+      {/* Interactive Notifications Center Sheet */}
+      <NotificationsCenterDialog
+        isOpen={isNotificationsOpen}
+        notifications={notificationsFeed}
+        preferences={preferences}
+        onClose={() => setIsNotificationsOpen(false)}
+        onSelectNotification={handleSelectNotification}
+        onMarkAllRead={handleMarkAllNotificationsRead}
+        onOpenSettings={handleOpenNotificationSettings}
       />
 
       {/* Floating Toast Notification */}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Order, OrderViewTab } from '../../types/order';
 import { useOrderStore } from '../../data/mockStore';
@@ -13,13 +13,24 @@ import { useWorkingHoursStore } from '../../data/workingHoursStore';
 import { useRestaurantProfileStore } from '../../data/restaurantProfileStore';
 import './OrdersPage.css';
 
-interface OrdersPageProps {
-  onShowToast: (message: string, type?: 'info' | 'success' | 'warning') => void;
+export interface OrderDeepLinkRequest {
+  orderId: string;
+  tab: OrderViewTab;
 }
 
-export const OrdersPage: React.FC<OrdersPageProps> = ({ onShowToast }) => {
+interface OrdersPageProps {
+  onShowToast: (message: string, type?: 'info' | 'success' | 'warning') => void;
+  deepLinkRequest?: OrderDeepLinkRequest | null;
+  onConsumeDeepLink?: () => void;
+}
+
+export const OrdersPage: React.FC<OrdersPageProps> = ({
+  onShowToast,
+  deepLinkRequest,
+  onConsumeDeepLink,
+}) => {
   const { t } = useTranslation('orders');
-  const { getOrdersByTab, counts, advanceOrder } = useOrderStore();
+  const { orders, getOrdersByTab, counts, advanceOrder } = useOrderStore();
   const { preferences } = useNotificationsStore();
   const { autoAvailability } = useMenuSettingsStore();
   const { getEffectiveStatus } = useWorkingHoursStore();
@@ -29,9 +40,19 @@ export const OrdersPage: React.FC<OrdersPageProps> = ({ onShowToast }) => {
   const isClosedSyncActive = autoAvailability.syncWithWorkingHours && !effectiveStatus.isEffectiveOpen;
 
   const [activeTab, setActiveTab] = useState<OrderViewTab>('pending');
-  const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!deepLinkRequest) return;
+    setActiveTab(deepLinkRequest.tab);
+    setSelectedOrderId(deepLinkRequest.orderId);
+    onConsumeDeepLink?.();
+  }, [deepLinkRequest, onConsumeDeepLink]);
 
   const currentOrders = getOrdersByTab(activeTab);
+  const selectedOrder = selectedOrderId
+    ? orders.find((order) => order.id === selectedOrderId) || null
+    : null;
 
   const handleAdvance = (order: Order) => {
     const prevPayment = order.paymentStatus;
@@ -68,7 +89,7 @@ export const OrdersPage: React.FC<OrdersPageProps> = ({ onShowToast }) => {
   };
 
   const handleCardClick = (order: Order) => {
-    setSelectedOrder(order);
+    setSelectedOrderId(order.id);
   };
 
   return (
@@ -127,7 +148,7 @@ export const OrdersPage: React.FC<OrdersPageProps> = ({ onShowToast }) => {
       {/* Order Review & Payment Inspection Modal */}
       <SummaryModal
         order={selectedOrder}
-        onClose={() => setSelectedOrder(null)}
+        onClose={() => setSelectedOrderId(null)}
         onAction={handleAdvance}
       />
     </div>

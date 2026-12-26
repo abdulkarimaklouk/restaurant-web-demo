@@ -9,12 +9,14 @@ interface TopHeaderProps {
   onSearchClick?: () => void;
   onNotificationsClick?: () => void;
   hasNotifications?: boolean;
+  unreadCount?: number;
 }
 
 export const TopHeader: React.FC<TopHeaderProps> = ({
   onSearchClick,
   onNotificationsClick,
   hasNotifications = false,
+  unreadCount = 0,
 }) => {
   const { t, i18n } = useTranslation('common');
   const { profile } = useRestaurantProfileStore();
@@ -33,6 +35,14 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
     const formattedClose = formatTime12h(closeTimeStr, isArabic);
     statusText = t('brandStatusOpenDynamic', { time: formattedClose });
   }
+
+  const showNumericBadge = unreadCount > 0;
+  const formattedBadgeCount = unreadCount > 9 ? '9+' : String(unreadCount);
+  const notificationsAriaLabel = showNumericBadge
+    ? `${t('header.notificationsAria')} — ${t('notificationsCenter.unreadAria', {
+        count: unreadCount,
+      })}`
+    : t('header.notificationsAria');
 
   return (
     <header className="top-header">
@@ -56,6 +66,7 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
       {/* Header Actions */}
       <div className="header-actions">
         <button
+          id="header-search-btn"
           type="button"
           className="header-action-btn"
           aria-label={t('header.searchAria')}
@@ -64,13 +75,20 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
           <Search size={21} className="action-icon" />
         </button>
         <button
+          id="header-notifications-btn"
           type="button"
           className="header-action-btn bell-btn"
-          aria-label={t('header.notificationsAria')}
+          aria-label={notificationsAriaLabel}
           onClick={onNotificationsClick}
         >
           <Bell size={21} className="action-icon" />
-          {hasNotifications && <span className="notification-badge-dot"></span>}
+          {showNumericBadge ? (
+            <span className="notification-count-badge" aria-hidden="true">
+              {formattedBadgeCount}
+            </span>
+          ) : (
+            hasNotifications && <span className="notification-badge-dot" aria-hidden="true"></span>
+          )}
         </button>
       </div>
     </header>

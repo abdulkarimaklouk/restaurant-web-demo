@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Store,
@@ -98,9 +98,15 @@ const SettingsRow: React.FC<SettingsRowProps> = ({
 
 interface SettingsPageProps {
   onShowToast: (message: string, type?: ToastProps['type']) => void;
+  initialSection?: 'notifications' | null;
+  onConsumeInitialSection?: () => void;
 }
 
-export const SettingsPage: React.FC<SettingsPageProps> = ({ onShowToast }) => {
+export const SettingsPage: React.FC<SettingsPageProps> = ({
+  onShowToast,
+  initialSection,
+  onConsumeInitialSection,
+}) => {
   const { t, i18n } = useTranslation('settings');
   const { profile } = useRestaurantProfileStore();
   const { getEffectiveStatus, getTodaySummary } = useWorkingHoursStore();
@@ -109,9 +115,23 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onShowToast }) => {
   const [isEditingProfile, setIsEditingProfile] = useState(false);
   const [isEditingHours, setIsEditingHours] = useState(false);
   const [isEditingInfo, setIsEditingInfo] = useState(false);
-  const [isEditingNotifications, setIsEditingNotifications] = useState(false);
+  const [isEditingNotifications, setIsEditingNotifications] = useState(
+    initialSection === 'notifications'
+  );
   const [isEditingAppearance, setIsEditingAppearance] = useState(false);
   const [isEditingMenuSettings, setIsEditingMenuSettings] = useState(false);
+
+  useEffect(() => {
+    if (initialSection === 'notifications') {
+      setIsEditingProfile(false);
+      setIsEditingHours(false);
+      setIsEditingInfo(false);
+      setIsEditingAppearance(false);
+      setIsEditingMenuSettings(false);
+      setIsEditingNotifications(true);
+      onConsumeInitialSection?.();
+    }
+  }, [initialSection, onConsumeInitialSection]);
 
   const handleItemClick = (message: string) => {
     onShowToast(message, 'info');

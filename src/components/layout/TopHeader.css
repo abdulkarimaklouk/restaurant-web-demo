@@ -113,6 +113,11 @@
   transform: scale(0.96);
 }
 
+.header-action-btn:focus-visible {
+  outline: 2px solid var(--color-primary-blue);
+  outline-offset: 2px;
+}
+
 .action-icon {
   color: var(--color-text-main);
   width: 20px;
@@ -125,31 +130,32 @@
 
 .notification-badge-dot {
   position: absolute;
-  top: 7px;
-  right: 7px;
-  width: 8px;
-  height: 8px;
-  background-color: var(--color-crimson, #ef4444);
-  border-radius: 50%;
-  border: 1.5px solid var(--color-page-bg);
-}
-
-[dir="rtl"] .notification-badge-dot {
-  right: auto;
-  left: 7px;
-}
-
-.bell-btn {
-  position: relative;
-}
-
-.notification-badge-dot {
-  position: absolute;
   top: 6px;
   inset-inline-end: 6px;
-  width: 6.5px;
-  height: 6.5px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background-color: var(--color-crimson);
   border: 1.5px solid var(--color-page-bg);
+}
+
+.notification-count-badge {
+  position: absolute;
+  top: 2px;
+  inset-inline-end: 2px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background-color: var(--color-crimson);
+  color: #ffffff;
+  border: 1.5px solid var(--color-page-bg);
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  pointer-events: none;
 }
