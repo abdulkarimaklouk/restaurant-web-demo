@@ -548,6 +548,28 @@ During the comprehensive visual UI audit across Settings, Menu, Orders, and Anal
     - Menu Product Card toggles: OFF `offsetLeft: 2px, offsetRight: 22px, isInside: true`; ON `offsetLeft: 18px, offsetRight: 6px, isInside: true`.
   - Zero horizontal overflow (`hasOverflow: false`, `scrollWidth: 390px`) verified across all screens in Light and Dark themes.
 
+## D-046: Instant Order Search & Interactive Notifications Center
+
+Replaced the temporary placeholder toast handlers on the Top Header search and bell actions with full interactive workflows accessible from every primary screen:
+
+- **Instant Order Search (`OrderSearchDialog`)**:
+  - Multi-field client-side search implemented in `src/features/orders/utils/orderSearch.ts` supporting order number (with or without `#`), Arabic/English student names, full or last-4-digit InstaPay transaction references, InstaPay sender handles, and order line item names.
+  - Normalizes Arabic-Indic (`٠-٩`) and Extended Arabic-Indic (`۰-۹`) digits to ASCII `0-9`, strips diacritics, and normalizes Alef/Ta-Marbuta/Alef-Maksura variants so Arabic queries match reliably.
+  - Provides live status filter pills (`all`, `pending`, `new`, `preparing`, `ready`, `delivered`) with real-time match counts and IME-safe `Enter` handling.
+- **Interactive Notifications Center (`NotificationsCenterDialog`)**:
+  - Live notification feed derived reactively from `orderStore` orders and filtered by `notificationsStore` preferences (`newOrdersEnabled`, `paymentConfirmationsEnabled`) in `src/features/notifications/utils/notificationsFeed.ts`.
+  - Prioritizes actionable alerts (`pending_payment`, `payment_confirmed`, `order_ready`) oldest-first within each tier.
+  - Persists read notification IDs in `localStorage['restaurant_read_notifications_v1']` (backwards-compatible extension of `notificationsStore.ts`) with idempotent `markAsRead` and `markAllAsRead` actions driving the numeric unread badge on the header bell button.
+  - When all notification channels are disabled, displays an accessible paused state with a one-tap shortcut straight to `EditNotifications`.
+- **Cross-Tab Order Deep-Linking & Native Modal Dialogs**:
+  - Both overlays use native `<dialog>` elements opened via `showModal()` with `closedby="any"` plus a Safari pointer-bounds fallback for light-dismiss, `overscroll-behavior: contain`, and width constrained to `min(100%, var(--viewport-width, 390px))` so desktop 1280×800 review stays aligned over the 390px phone canvas.
+  - Selecting an order from Search or Notifications closes the overlay, switches to the Orders tab and matching status sub-tab, and immediately opens `SummaryModal` for that order.
+- **Verification**:
+  - Unit verification (`scratch/run_search_notifications_verification.cjs`): 16/16 passed (exit code 0).
+  - Browser CDP QA (`scratch/test_search_notifications_ui.mjs`): 11/11 passed across Arabic/English, Light/Dark, 390×844 mobile, and 1280×800 desktop (exit code 0).
+  - Existing regression suites (Phases 2–6 + Menu/Orders regression) and `npm run build` passed with exit code 0.
+
+
 
 
 

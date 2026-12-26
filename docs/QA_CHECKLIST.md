@@ -673,5 +673,21 @@ Update this checklist during implementation. Do not mark an item complete until 
 - [x] Non-regression verified: all Menu Settings verification suites (Phases 2-6) and Menu & Orders regression suites passed 100%.
 - [x] Production build (`npm run build`) succeeded with 0 errors.
 
+## Instant Order Search & Interactive Notifications Center
+
+- [x] Header Search button opens native modal `OrderSearchDialog` from any screen (Orders, Menu, Analytics, Settings) without page reload.
+- [x] Search supports order numbers (`1044`, `#1044`, Arabic-Indic `١٠٤٤`), Arabic & English student names (with Alef/Ta-Marbuta normalization), InstaPay full & last-4-digit references (`9281`), sender handles, and item names.
+- [x] Live status filter pills (`All`, `Pending`, `New`, `Preparing`, `Ready`, `Delivered`) display real-time match counts and filter results accurately.
+- [x] Clicking any search result closes the dialog, switches to Orders + matching status tab, and opens `SummaryModal` for that order.
+- [x] Header Bell button displays live numeric unread count badge and opens `NotificationsCenterDialog` from any screen.
+- [x] Notifications feed derives live alerts (`pending_payment`, `payment_confirmed`, `order_ready`) respecting `notificationsStore` preferences, with `All`, `Unread`, and `Payments` filters.
+- [x] Clicking a notification marks it read, decrements the header unread badge, switches to Orders + matching tab, and opens `SummaryModal`.
+- [x] `Mark all read` persists read state to `localStorage['restaurant_read_notifications_v1']` and clears the unread badge.
+- [x] Muted notifications state provides a direct shortcut CTA that navigates straight into `Settings -> EditNotifications`.
+- [x] Native `<dialog>` overlays support light-dismiss (`closedby="any"` + fallback), `Esc` dismissal, `overscroll-behavior: contain`, and stay centered at 390px width on desktop 1280×800.
+- [x] Automated unit suite (`node scratch/run_search_notifications_verification.cjs`) passed 16/16 tests (exit code 0).
+- [x] Browser CDP visual & interaction suite (`node scratch/test_search_notifications_ui.mjs`) passed 11/11 tests (exit code 0) with visual verification completed across Arabic/English, Light/Dark, 390×844 mobile, and 1280×800 desktop.
+- [x] Existing regression suites passed 100% (Phases 2–6 + Menu/Orders regression, all exit code 0) and production build (`npm run build`) succeeded with 0 errors.
+
 
 
