@@ -6,6 +6,7 @@ export interface NotificationPreferences {
 }
 
 export const STORAGE_KEY_NOTIFICATION_PREFERENCES = 'notification_preferences';
+export const STORAGE_KEY_READ_NOTIFICATIONS = 'restaurant_read_notifications_v1';
 
 export const DEFAULT_NOTIFICATION_PREFERENCES: NotificationPreferences = {
   newOrdersEnabled: true,
@@ -14,10 +15,43 @@ export const DEFAULT_NOTIFICATION_PREFERENCES: NotificationPreferences = {
 
 class NotificationsStore {
   private preferences: NotificationPreferences;
+  private readIds: Set<string>;
   private listeners: Set<() => void> = new Set();
 
   constructor() {
     this.preferences = this.readFromStorage();
+    this.readIds = this.readReadIdsFromStorage();
+  }
+
+  private readReadIdsFromStorage(): Set<string> {
+    if (typeof window === 'undefined' || !window.localStorage) {
+      return new Set();
+    }
+
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY_READ_NOTIFICATIONS);
+      if (!raw) return new Set();
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return new Set(parsed.filter((item): item is string => typeof item === 'string' && item.length > 0));
+      }
+    } catch (e) {
+      console.error('Failed to parse read notifications from localStorage:', e);
+    }
+
+    return new Set();
+  }
+
+  private persistReadIds(): void {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    try {
+      window.localStorage.setItem(
+        STORAGE_KEY_READ_NOTIFICATIONS,
+        JSON.stringify(Array.from(this.readIds))
+      );
+    } catch (e) {
+      console.error('Failed to persist read notifications to localStorage:', e);
+    }
   }
 
   private readFromStorage(): NotificationPreferences {
@@ -73,11 +107,54 @@ class NotificationsStore {
     this.notify();
   }
 
+  public getReadIds(): string[] {
+    return Array.from(this.readIds);
+  }
+
+  public isRead(notificationId: string): boolean {
+    return this.readIds.has(notificationId);
+  }
+
+  public markAsRead(notificationId: string): void {
+    if (!notificationId || this.readIds.has(notificationId)) return;
+    this.readIds.add(notificationId);
+    this.persistReadIds();
+    this.notify();
+  }
+
+  public markAllAsRead(notificationIds: string[]): void {
+    let changed = false;
+    for (const id of notificationIds) {
+      if (id && !this.readIds.has(id)) {
+        this.readIds.add(id);
+        changed = true;
+      }
+    }
+    if (!changed) return;
+    this.persistReadIds();
+    this.notify();
+  }
+
+  public clearReadState(): void {
+    if (this.readIds.size === 0) return;
+    this.readIds.clear();
+    if (typeof window !== 'undefined' && window.localStorage) {
+      try {
+        window.localStorage.removeItem(STORAGE_KEY_READ_NOTIFICATIONS);
+      } catch (e) {
+        console.error('Failed to remove read notifications from localStorage:', e);
+      }
+    }
+    this.notify();
+  }
+
   public resetToDefault(): void {
     this.preferences = { ...DEFAULT_NOTIFICATION_PREFERENCES };
+    this.readIds.clear();
     if (typeof window !== 'undefined' && window.localStorage) {
       try {
         window.localStorage.removeItem(STORAGE_KEY_NOTIFICATION_PREFERENCES);
+        window.localStorage.removeItem(STORAGE_KEY_READ_NOTIFICATIONS);
       } catch (e) {
         console.error('Failed to remove notification_preferences from localStorage:', e);
       }
@@ -109,15 +186,24 @@ export function useNotificationsStore() {
   const [preferences, setPreferences] = useState<NotificationPreferences>(() =>
     notificationsStore.getPreferences()
   );
+  const [readIds, setReadIds] = useState<string[]>(() =>
+    notificationsStore.getReadIds()
+  );
 
   useEffect(() => {
     return notificationsStore.subscribe(() => {
       setPreferences(notificationsStore.getPreferences());
+      setReadIds(notificationsStore.getReadIds());
     });
   }, []);
 
   return {
     preferences,
+    readIds,
+    isRead: (id: string) => notificationsStore.isRead(id),
+    markAsRead: (id: string) => notificationsStore.markAsRead(id),
+    markAllAsRead: (ids: string[]) => notificationsStore.markAllAsRead(ids),
+    clearReadState: () => notificationsStore.clearReadState(),
     updatePreferences: (prefs: NotificationPreferences) =>
       notificationsStore.updatePreferences(prefs),
     resetToDefault: () => notificationsStore.resetToDefault(),
