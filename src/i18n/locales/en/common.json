@@ -17,9 +17,81 @@
     "analyticsNotice": "Demo tools will be activated in the next phase"
   },
   "header": {
-    "searchAria": "Search",
-    "notificationsAria": "Notifications",
+    "searchAria": "Search orders",
+    "notificationsAria": "Notifications center",
     "searchNotice": "Quick search will be available with upcoming screens"
+  },
+  "orderSearch": {
+    "title": "Search Orders",
+    "closeAria": "Close order search",
+    "inputLabel": "Search by order number, student name, or InstaPay reference",
+    "placeholder": "Order #, student name, InstaPay ref, or item...",
+    "clearAria": "Clear search query",
+    "resultsCount_one": "1 result",
+    "resultsCount_other": "{{count}} results",
+    "resultsCountAll": "{{count}} orders",
+    "filters": {
+      "all": "All",
+      "pending": "Pending",
+      "new": "New",
+      "preparing": "Preparing",
+      "ready": "Ready",
+      "delivered": "Delivered"
+    },
+    "matchBadges": {
+      "transactionRef": "InstaPay Ref",
+      "senderHandle": "InstaPay Handle",
+      "itemName": "Item: {{name}}"
+    },
+    "refPrefix": "Ref",
+    "openOrderAria": "Open details for order {{orderNumber}}",
+    "emptyTitle": "No matching orders",
+    "emptyDesc": "Try searching by order # (e.g. 1044), student name, or the last 4 digits of an InstaPay ref.",
+    "resetFilters": "Clear search & filters"
+  },
+  "notificationsCenter": {
+    "title": "Notifications",
+    "closeAria": "Close notifications center",
+    "unreadBadge": "{{count}} unread",
+    "unreadAria": "{{count}} unread notifications",
+    "markAllRead": "Mark all read",
+    "markAllReadToast": "All notifications marked as read",
+    "filters": {
+      "all": "All",
+      "unread": "Unread",
+      "payments": "Payments"
+    },
+    "kinds": {
+      "pending_payment": {
+        "title": "Receipt awaiting review • {{orderNumber}}",
+        "subtitle": "InstaPay transfer from {{student}} for {{total}}",
+        "badge": "Verify Payment",
+        "actionHint": "Review receipt"
+      },
+      "payment_confirmed": {
+        "title": "Payment confirmed • {{orderNumber}}",
+        "subtitle": "{{student}}'s order is ready to prepare ({{total}})",
+        "badge": "Ready to Prep",
+        "actionHint": "Open order"
+      },
+      "order_ready": {
+        "title": "Ready for pickup • {{orderNumber}}",
+        "subtitle": "{{student}}'s meal is waiting for pickup ({{total}})",
+        "badge": "Pickup Ready",
+        "actionHint": "Open order"
+      }
+    },
+    "emptyAllTitle": "No active notifications",
+    "emptyAllDesc": "Alerts for InstaPay receipts, new orders, and ready pickups will appear here.",
+    "emptyUnreadTitle": "You're all caught up",
+    "emptyUnreadDesc": "There are no unread notifications right now.",
+    "emptyPaymentsTitle": "No payment alerts",
+    "emptyPaymentsDesc": "All InstaPay transfers are handled or up to date.",
+    "mutedTitle": "Notifications are paused",
+    "mutedDesc": "Order and payment alerts are disabled in Settings. Re-enable them anytime to see updates here.",
+    "openSettingsBtn": "Notification Settings",
+    "partialMutedHint": "Some alert types are muted in Settings",
+    "manageSettingsLink": "Manage"
   },
   "notifications": {
     "none": "No new notifications",

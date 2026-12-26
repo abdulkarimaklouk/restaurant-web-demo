@@ -17,9 +17,81 @@
     "analyticsNotice": "سيتم تفعيل قسم أدوات العرض التوضيحي في المرحلة التالية"
   },
   "header": {
-    "searchAria": "بحث",
-    "notificationsAria": "الإشعارات",
+    "searchAria": "بحث في الطلبات",
+    "notificationsAria": "مركز الإشعارات",
     "searchNotice": "خاصية البحث السريع ستتوفر مع استكمال بقية الشاشات"
+  },
+  "orderSearch": {
+    "title": "البحث في الطلبات",
+    "closeAria": "إغلاق نافذة البحث في الطلبات",
+    "inputLabel": "ابحث برقم الطلب أو اسم الطالب أو مرجع إنستاباي",
+    "placeholder": "رقم الطلب، اسم الطالب، مرجع إنستاباي، أو صنف...",
+    "clearAria": "مسح نص البحث",
+    "resultsCount_one": "نتيجة واحدة",
+    "resultsCount_other": "{{count}} نتائج",
+    "resultsCountAll": "{{count}} طلبات",
+    "filters": {
+      "all": "الكل",
+      "pending": "بانتظار الدفع",
+      "new": "جديد",
+      "preparing": "تحضير",
+      "ready": "جاهز",
+      "delivered": "مسلّم"
+    },
+    "matchBadges": {
+      "transactionRef": "مرجع إنستاباي",
+      "senderHandle": "حساب إنستاباي",
+      "itemName": "الصنف: {{name}}"
+    },
+    "refPrefix": "مرجع",
+    "openOrderAria": "فتح تفاصيل الطلب {{orderNumber}}",
+    "emptyTitle": "لا توجد طلبات مطابقة",
+    "emptyDesc": "جرّب البحث برقم الطلب (مثل 1044) أو اسم الطالب أو آخر 4 أرقام من مرجع إنستاباي.",
+    "resetFilters": "مسح البحث والفلاتر"
+  },
+  "notificationsCenter": {
+    "title": "مركز الإشعارات",
+    "closeAria": "إغلاق مركز الإشعارات",
+    "unreadBadge": "{{count}} غير مقروء",
+    "unreadAria": "{{count}} إشعارات غير مقروءة",
+    "markAllRead": "تعيين الكل كمقروء",
+    "markAllReadToast": "تم تعيين جميع الإشعارات كمقروءة",
+    "filters": {
+      "all": "الكل",
+      "unread": "غير مقروء",
+      "payments": "المدفوعات"
+    },
+    "kinds": {
+      "pending_payment": {
+        "title": "إيصال بانتظار المراجعة • {{orderNumber}}",
+        "subtitle": "تحويل إنستاباي من {{student}} بمبلغ {{total}}",
+        "badge": "مراجعة الدفع",
+        "actionHint": "مراجعة الإيصال"
+      },
+      "payment_confirmed": {
+        "title": "دفع مؤكد • {{orderNumber}}",
+        "subtitle": "طلب {{student}} جاهز لبدء التحضير ({{total}})",
+        "badge": "جاهز للتحضير",
+        "actionHint": "فتح الطلب"
+      },
+      "order_ready": {
+        "title": "جاهز للاستلام • {{orderNumber}}",
+        "subtitle": "وجبة {{student}} بانتظار التسليم ({{total}})",
+        "badge": "بانتظار التسليم",
+        "actionHint": "فتح الطلب"
+      }
+    },
+    "emptyAllTitle": "لا توجد تنبيهات نشطة حالياً",
+    "emptyAllDesc": "ستظهر هنا تنبيهات إيصالات إنستاباي، الطلبات الجديدة، والوجبات الجاهزة للاستلام.",
+    "emptyUnreadTitle": "تمت قراءة جميع الإشعارات",
+    "emptyUnreadDesc": "لا توجد تنبيهات غير مقروءة في الوقت الحالي.",
+    "emptyPaymentsTitle": "لا توجد تنبيهات مدفوعات",
+    "emptyPaymentsDesc": "جميع تحويلات إنستاباي قيد المتابعة أو تم إتمامها.",
+    "mutedTitle": "الإشعارات متوقفة من الإعدادات",
+    "mutedDesc": "قمت بإيقاف تنبيهات الطلبات والمدفوعات. يمكنك إعادة تفعيلها في أي وقت من إعدادات التنبيهات.",
+    "openSettingsBtn": "فتح إعدادات التنبيهات",
+    "partialMutedHint": "بعض أنواع التنبيهات متوقفة حالياً",
+    "manageSettingsLink": "الإعدادات"
   },
   "notifications": {
     "none": "لا توجد إشعارات جديدة",
