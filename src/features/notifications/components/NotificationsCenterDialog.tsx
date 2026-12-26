@@ -221,13 +221,12 @@ export const NotificationsCenterDialog: React.FC<NotificationsCenterDialogProps>
           className="notifications-close-btn"
           onClick={handleRequestClose}
           aria-label={t('common:notificationsCenter.closeAria')}
-          autoFocus
         >
           <X size={18} />
         </button>
       </div>
 
-      {/* Toolbar: Filters & Mark All Read */}
+      {/* Filter Tabs Row */}
       {!allMuted && (
         <div className="notifications-toolbar">
           <div
@@ -253,18 +252,24 @@ export const NotificationsCenterDialog: React.FC<NotificationsCenterDialogProps>
               );
             })}
           </div>
+        </div>
+      )}
 
-          {unreadCount > 0 && (
-            <button
-              type="button"
-              id="btn-mark-all-notifications-read"
-              className="notifications-mark-all-btn"
-              onClick={onMarkAllRead}
-            >
-              <CheckCheck size={14} aria-hidden="true" />
-              <span>{t('common:notificationsCenter.markAllRead')}</span>
-            </button>
-          )}
+      {/* Compact Action Meta Bar (matches OrderSearchDialog rhythm) */}
+      {!allMuted && unreadCount > 0 && (
+        <div className="notifications-meta-bar">
+          <span className="notifications-meta-count">
+            {t('common:notificationsCenter.unreadBadge', { count: unreadCount })}
+          </span>
+          <button
+            type="button"
+            id="btn-mark-all-notifications-read"
+            className="notifications-mark-all-btn"
+            onClick={onMarkAllRead}
+          >
+            <CheckCheck size={13} aria-hidden="true" />
+            <span>{t('common:notificationsCenter.markAllRead')}</span>
+          </button>
         </div>
       )}
 

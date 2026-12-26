@@ -386,7 +386,9 @@ export const OrderSearchDialog: React.FC<OrderSearchDialogProps> = ({
                     {/* Top Row */}
                     <div className="search-card-top">
                       <div className="search-card-id-group">
-                        <span className="search-card-number">{order.orderNumber}</span>
+                        <span className="search-card-number" dir="ltr">
+                          {order.orderNumber}
+                        </span>
                         {renderStatusPill(tab)}
                       </div>
                       <span className="search-card-time">
