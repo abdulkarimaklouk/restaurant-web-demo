@@ -84,10 +84,6 @@ export const DemoToolsPage: React.FC<DemoToolsPageProps> = ({
     }
 
     onOrderSimulated(result.order);
-    onShowToast(
-      t('demo:toasts.simulatedSuccess', { orderNumber: result.order.orderNumber }),
-      'success'
-    );
   };
 
   const handleToggleSound = () => {

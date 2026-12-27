@@ -72,6 +72,10 @@
   white-space: nowrap;
 }
 
+[data-theme="dark"] .new-order-banner-badge {
+  color: #fecaca;
+}
+
 .new-order-banner-order-num {
   font-size: 13px;
   font-weight: 700;

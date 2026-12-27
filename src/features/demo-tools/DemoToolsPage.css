@@ -131,6 +131,10 @@
   color: var(--color-crimson);
 }
 
+[data-theme="dark"] .demo-stat-card.pending-highlight .demo-stat-value {
+  color: #f87171;
+}
+
 .demo-stat-label {
   font-size: 10.5px;
   font-weight: 600;
@@ -385,6 +389,14 @@
 .btn-demo-danger:hover {
   background-color: var(--color-crimson);
   border-color: var(--color-crimson);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .btn-demo-danger {
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .btn-demo-danger:hover {
   color: #ffffff;
 }
 
