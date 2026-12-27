@@ -82,6 +82,11 @@ class MockOrderStore {
     return result;
   }
 
+  public addOrder(order: Order): void {
+    this.orders = [...this.orders, order];
+    this.notify();
+  }
+
   public resetToSeed(): void {
     this.orders = getInitialOrders();
     this.notify();
@@ -115,6 +120,7 @@ export function useOrderStore() {
     getOrdersByTab: (tab: OrderViewTab) => orderStore.getOrdersByTab(tab),
     counts: orderStore.getCounts(),
     advanceOrder: (id: string) => orderStore.advanceOrder(id),
+    addOrder: (order: Order) => orderStore.addOrder(order),
     resetToSeed: () => orderStore.resetToSeed(),
   };
 }

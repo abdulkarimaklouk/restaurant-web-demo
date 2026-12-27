@@ -7,6 +7,7 @@ export type OrderViewTab = 'pending' | 'new' | 'preparing' | 'ready' | 'delivere
 export interface OrderItem {
   id: string;
   name: string;
+  nameEn?: string;
   quantity: number;
   unitPrice: number;
   lineTotal: number;
