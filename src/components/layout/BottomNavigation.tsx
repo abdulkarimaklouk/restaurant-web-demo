@@ -1,10 +1,16 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ClipboardList, UtensilsCrossed, BarChart2, Settings } from 'lucide-react';
+import {
+  ClipboardList,
+  UtensilsCrossed,
+  BarChart2,
+  FlaskConical,
+  Settings,
+} from 'lucide-react';
 import { useOrderStore } from '../../data/mockStore';
 import './BottomNavigation.css';
 
-export type NavTab = 'orders' | 'menu' | 'analytics' | 'settings';
+export type NavTab = 'orders' | 'menu' | 'analytics' | 'demo' | 'settings';
 
 interface BottomNavigationProps {
   activeTab: NavTab;
@@ -32,6 +38,7 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({
       {/* 1. Orders */}
       <button
         type="button"
+        id="nav-tab-orders"
         className={`nav-item ${activeTab === 'orders' ? 'active' : ''}`}
         onClick={() => handleNavClick('orders')}
         aria-label={t('nav.orders')}
@@ -39,7 +46,7 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({
       >
         <span className="nav-pill-content">
           <span className="nav-icon-wrap">
-            <ClipboardList size={20} strokeWidth={2.2} className="nav-icon" />
+            <ClipboardList size={19} strokeWidth={2.2} className="nav-icon" />
             {unreadCount > 0 && (
               <span
                 className="nav-orders-badge"
@@ -56,6 +63,7 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({
       {/* 2. Menu */}
       <button
         type="button"
+        id="nav-tab-menu"
         className={`nav-item ${activeTab === 'menu' ? 'active' : ''}`}
         onClick={() => handleNavClick('menu')}
         aria-label={t('nav.menu')}
@@ -63,7 +71,7 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({
       >
         <span className="nav-pill-content">
           <span className="nav-icon-wrap">
-            <UtensilsCrossed size={20} strokeWidth={2.2} className="nav-icon" />
+            <UtensilsCrossed size={19} strokeWidth={2.2} className="nav-icon" />
           </span>
           <span className="nav-label">{t('nav.menu')}</span>
         </span>
@@ -72,6 +80,7 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({
       {/* 3. Analytics */}
       <button
         type="button"
+        id="nav-tab-analytics"
         className={`nav-item ${activeTab === 'analytics' ? 'active' : ''}`}
         onClick={() => handleNavClick('analytics')}
         aria-label={t('nav.analytics')}
@@ -79,15 +88,33 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({
       >
         <span className="nav-pill-content">
           <span className="nav-icon-wrap">
-            <BarChart2 size={20} strokeWidth={2.2} className="nav-icon" />
+            <BarChart2 size={19} strokeWidth={2.2} className="nav-icon" />
           </span>
           <span className="nav-label">{t('nav.analytics')}</span>
         </span>
       </button>
 
-      {/* 4. Settings */}
+      {/* 4. Demo Tools */}
       <button
         type="button"
+        id="nav-tab-demo"
+        className={`nav-item ${activeTab === 'demo' ? 'active' : ''}`}
+        onClick={() => handleNavClick('demo')}
+        aria-label={t('nav.demoAria')}
+        aria-current={activeTab === 'demo' ? 'page' : undefined}
+      >
+        <span className="nav-pill-content">
+          <span className="nav-icon-wrap">
+            <FlaskConical size={19} strokeWidth={2.2} className="nav-icon" />
+          </span>
+          <span className="nav-label">{t('nav.demo')}</span>
+        </span>
+      </button>
+
+      {/* 5. Settings */}
+      <button
+        type="button"
+        id="nav-tab-settings"
         className={`nav-item ${activeTab === 'settings' ? 'active' : ''}`}
         onClick={() => handleNavClick('settings')}
         aria-label={t('nav.settings')}
@@ -95,7 +122,7 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({
       >
         <span className="nav-pill-content">
           <span className="nav-icon-wrap">
-            <Settings size={20} strokeWidth={2.2} className="nav-icon" />
+            <Settings size={19} strokeWidth={2.2} className="nav-icon" />
           </span>
           <span className="nav-label">{t('nav.settings')}</span>
         </span>

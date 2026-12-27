@@ -5,6 +5,7 @@ import { TopHeader } from '../components/layout/TopHeader';
 import { BottomNavigation, NavTab } from '../components/layout/BottomNavigation';
 import { OrdersPage, OrderDeepLinkRequest } from '../features/orders/OrdersPage';
 import { OrderSearchDialog } from '../features/orders/components/OrderSearchDialog';
+import { getOrderViewTab } from '../features/orders/utils/orderSearch';
 import { NotificationsCenterDialog } from '../features/notifications/components/NotificationsCenterDialog';
 import {
   OrderNotificationItem,
@@ -13,11 +14,18 @@ import {
 } from '../features/notifications/utils/notificationsFeed';
 import { MenuPage } from '../features/menu/MenuPage';
 import { AnalyticsPage } from '../features/analytics/AnalyticsPage';
+import { DemoToolsPage } from '../features/demo-tools/DemoToolsPage';
+import { NewOrderBanner } from '../features/demo-tools/components/NewOrderBanner';
 import { SettingsPage } from '../features/settings/SettingsPage';
 import { Toast, ToastProps } from '../components/ui/Toast';
-import { useOrderStore } from '../data/mockStore';
-import { useNotificationsStore } from '../data/notificationsStore';
+import { orderStore, useOrderStore } from '../data/mockStore';
+import { menuStore } from '../data/menuStore';
 import { menuSettingsStore } from '../data/menuSettingsStore';
+import { restaurantProfileStore } from '../data/restaurantProfileStore';
+import { restaurantInfoStore } from '../data/restaurantInfoStore';
+import { workingHoursStore } from '../data/workingHoursStore';
+import { notificationsStore, useNotificationsStore } from '../data/notificationsStore';
+import { demoToolsStore } from '../data/demoToolsStore';
 import { Order, OrderViewTab } from '../types/order';
 import i18n from '../i18n';
 import '../styles/global.css';
@@ -52,6 +60,8 @@ export function App() {
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [orderDeepLink, setOrderDeepLink] = useState<OrderDeepLinkRequest | null>(null);
   const [settingsInitialSection, setSettingsInitialSection] = useState<'notifications' | null>(null);
+  const [alertBannerOrder, setAlertBannerOrder] = useState<Order | null>(null);
+  const [lastSimulatedOrder, setLastSimulatedOrder] = useState<Order | null>(null);
   const [toast, setToast] = useState<{
     message: string;
     type?: ToastProps['type'];
@@ -117,6 +127,38 @@ export function App() {
     setActiveTab('settings');
   };
 
+  const handleOrderSimulated = useCallback((order: Order) => {
+    setLastSimulatedOrder(order);
+    setAlertBannerOrder(order);
+  }, []);
+
+  const handleInspectOrder = useCallback((order: Order) => {
+    setAlertBannerOrder(null);
+    setOrderDeepLink({
+      orderId: order.id,
+      tab: getOrderViewTab(order),
+    });
+    setActiveTab('orders');
+  }, []);
+
+  const handleDismissNewOrderBanner = useCallback(() => {
+    setAlertBannerOrder(null);
+  }, []);
+
+  const handleResetAllDemoData = useCallback(() => {
+    orderStore.resetToSeed();
+    menuStore.resetToDefault();
+    menuSettingsStore.resetToDefault();
+    restaurantProfileStore.resetToDefault();
+    restaurantInfoStore.resetToDefault();
+    workingHoursStore.resetToDefault();
+    notificationsStore.resetToDefault();
+    demoToolsStore.resetToDefault();
+    setAlertBannerOrder(null);
+    setLastSimulatedOrder(null);
+    setOrderDeepLink(null);
+  }, []);
+
   const handleConsumeOrderDeepLink = useCallback(() => {
     setOrderDeepLink(null);
   }, []);
@@ -135,6 +177,13 @@ export function App() {
         unreadCount={unreadNotificationsCount}
       />
 
+      {/* In-App Visual New Order Alert Banner (replaces native mobile haptics) */}
+      <NewOrderBanner
+        order={alertBannerOrder}
+        onViewOrder={handleInspectOrder}
+        onDismiss={handleDismissNewOrderBanner}
+      />
+
       {/* Primary Approved Screens */}
       {activeTab === 'orders' && (
         <OrdersPage
@@ -145,6 +194,15 @@ export function App() {
       )}
       {activeTab === 'menu' && <MenuPage onShowToast={showToast} />}
       {activeTab === 'analytics' && <AnalyticsPage onShowToast={showToast} />}
+      {activeTab === 'demo' && (
+        <DemoToolsPage
+          onShowToast={showToast}
+          onOrderSimulated={handleOrderSimulated}
+          onInspectOrder={handleInspectOrder}
+          onResetAllDemoData={handleResetAllDemoData}
+          lastSimulatedOrder={lastSimulatedOrder}
+        />
+      )}
       {activeTab === 'settings' && (
         <SettingsPage
           onShowToast={showToast}
