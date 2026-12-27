@@ -569,6 +569,24 @@ Replaced the temporary placeholder toast handlers on the Top Header search and b
   - Browser CDP QA (`scratch/test_search_notifications_ui.mjs`): 11/11 passed across Arabic/English, Light/Dark, 390×844 mobile, and 1280×800 desktop (exit code 0).
   - Existing regression suites (Phases 2–6 + Menu/Orders regression) and `npm run build` passed with exit code 0.
 
+## D-047: Persistent Restaurant Info Store & Accessible Form Validation
+
+Upgraded `EditRestaurantInfo` from Phase 1 local-only component state to persistent store-backed management:
+
+- **Centralized Store (`src/data/restaurantInfoStore.ts`)**: Persists `phone`, `address`, `whatsapp`, and `email` under `localStorage['restaurant_info']` using the repository's observable singleton pattern (`useRestaurantInfoStore`). When no custom info has been saved, provides localized Arabic/English defaults matching `restaurantProfileStore.ts`; malformed JSON or invalid fields safely fall back to defaults.
+- **Accessible Form UX**: Added proper `name`, `autoComplete` (`tel`, `street-address`, `email`), `enterKeyHint`, post-blur and submit validation, dynamic `aria-invalid` and `aria-describedby` linking to inline error elements, and focus routing to the first invalid field on failed submit.
+- **Settings Row Reflection**: When custom restaurant info is saved, the "Restaurant Information" row in `SettingsPage` displays the saved address as its subtitle.
+
+## D-048: Dedicated Demo Tools Tab, Local Order Simulation, Web Audio Chime & Reset Dialog
+
+Completed the `Demo Tools` specification from `docs/WEB_DEMO_SPEC.md` (§11) and `docs/MENU_SETTINGS_SPEC.md` (§2.2):
+
+- **5-Tab Bottom Navigation**: Added `demo` (`العرض` / `Demo`) as a dedicated bottom navigation tab alongside Orders, Menu, Analytics, and Settings, tuned to keep all 5 touch targets >= 44px with zero horizontal overflow at both `390 × 844` and `360 × 780` CSS px.
+- **Order Simulation (`src/features/demo-tools/utils/simulateOrder.ts`)**: Generates sequential `pendingConfirmation` orders (`#1051+`) strictly from currently available menu items (`isAvailable === true`), copying immutable bilingual item snapshots (`name`, `nameEn`, `unitPrice`), computing totals and `floor(total / 10)` coins, and guaranteeing unique 12-digit numeric mock InstaPay references. When `menuSettingsStore.autoAvailability.syncWithWorkingHours` is enabled and the restaurant is closed, simulation is paused with an inline warning banner.
+- **Web Audio Chime & Visual Banner**: Replaced native mobile haptics with a clear in-app `NewOrderBanner` (with one-tap order inspection) and an optional, user-controlled browser Web Audio API two-tone chime (`src/utils/demoSound.ts`, persisted in `localStorage['restaurant_demo_tools_v1']`) requiring zero external assets, network calls, or permissions.
+- **Reset Scope & Native Modal Confirmation (`ResetDemoDialog`)**: Implemented confirmation via native `<dialog>` (`showModal()`, `closedby="any"` + pointer-bounds fallback, `overscroll-behavior: contain`) focusing the safe Cancel button by default. Confirming resets all operational stores (10 initial orders, default menu, menu settings, profile, restaurant info, working hours, notifications, and demo tools sound setting) while preserving the presenter's active language and theme.
+- **Verification**: Unit suite (`scratch/run_restaurant_info_demo_tools_verification.cjs`) passed 15/15, browser CDP QA (`scratch/test_restaurant_info_demo_tools_ui.mjs`) passed 14/14 with visual inspection across Arabic/English, Light/Dark, 390px, 360px, and 1280×800 desktop, alongside full regression suites and `npm.cmd run build` (0 errors).
+
 
 
 

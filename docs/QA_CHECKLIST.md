@@ -74,12 +74,12 @@ Update this checklist during implementation. Do not mark an item complete until 
 
 ## Demo Tools
 
-- [ ] Simulating an order creates a pending-payment order with valid mock data.
-- [ ] The simulated order uses only available menu items.
-- [ ] The transaction reference is a unique 12-digit mock value.
-- [ ] The new-order banner appears and the pending count changes.
-- [ ] The sound toggle behaves as documented without external services.
-- [ ] Reset asks for confirmation and restores the exact initial seed.
+- [x] Simulating an order creates a pending-payment order with valid mock data.
+- [x] The simulated order uses only available menu items.
+- [x] The transaction reference is a unique 12-digit mock value.
+- [x] The new-order banner appears and the pending count changes.
+- [x] The sound toggle behaves as documented without external services.
+- [x] Reset asks for confirmation and restores the exact initial seed.
 
 ## Technical Verification
 
@@ -688,6 +688,20 @@ Update this checklist during implementation. Do not mark an item complete until 
 - [x] Automated unit suite (`node scratch/run_search_notifications_verification.cjs`) passed 16/16 tests (exit code 0).
 - [x] Browser CDP visual & interaction suite (`node scratch/test_search_notifications_ui.mjs`) passed 11/11 tests (exit code 0) with visual verification completed across Arabic/English, Light/Dark, 390×844 mobile, and 1280×800 desktop.
 - [x] Existing regression suites passed 100% (Phases 2–6 + Menu/Orders regression, all exit code 0) and production build (`npm run build`) succeeded with 0 errors.
+
+## Restaurant Info Persistence & Demo Tools Tab
+
+- [x] Dedicated `RestaurantInfoStore` (`src/data/restaurantInfoStore.ts`) persists phone, address, WhatsApp, and email in `localStorage['restaurant_info']` with strict validation and safe fallback on corrupted storage.
+- [x] `EditRestaurantInfo` initializes from store, persists valid edits across full browser reload, reflects custom address in Settings row subtitle, and provides accessible inline validation (`aria-invalid`, `aria-describedby`, focus routing to first invalid input, `autocomplete`, `enterKeyHint`).
+- [x] Dedicated Demo Tools destination added as the 5th tab in `BottomNavigation` with zero clipping or horizontal overflow at both `390 × 844` and `360 × 780` CSS px viewports.
+- [x] `DemoToolsPage` renders persistent demo-only disclaimer, live metrics strip (total orders, pending payment, available items), Simulate New Order card, Sound & Visual Alert card, and Reset Demo Data card.
+- [x] Simulating an order selects 1–4 distinct currently available menu items only (excluding unavailable items like Caesar Salad), copies immutable item snapshots, computes totals and `floor(total / 10)` coins, assigns sequential order number (`#1051+`) and unique 12-digit numeric InstaPay reference, updates pending & bell counts, and displays visual `NewOrderBanner` with direct inspect navigation.
+- [x] When `syncWithWorkingHours` is enabled and the restaurant is closed, simulation is blocked cleanly with an inline warning banner.
+- [x] Sound alert toggle uses LTR-isolated track containment (`isInside: true` in ON & OFF states across RTL/LTR), persists in `localStorage['restaurant_demo_tools_v1']`, and plays a local Web Audio API chime (`playNewOrderChime`) with zero external services or permissions.
+- [x] Reset Demo Data opens native modal `<dialog id="reset-demo-dialog">` (`showModal()`, `closedby="any"` + fallback, `overscroll-behavior: contain`) with safe Cancel button focused initially, centered over the 390px canvas on desktop 1280×800, and confirming restores the exact 10 seed orders, default menu, restaurant profile/info, working hours, notifications, and demo tools state.
+- [x] Automated unit verification (`node scratch/run_restaurant_info_demo_tools_verification.cjs`) passed 15/15 tests (exit code 0).
+- [x] Browser CDP visual & interaction QA (`node scratch/test_restaurant_info_demo_tools_ui.mjs`) passed 14/14 tests (exit code 0) across Arabic Light/Dark, English Light, 390×844, 360×780, and 1280×800 desktop with 0 console errors.
+- [x] Regression suites (`run_phase6_verification.mjs` 18/18, `run_search_notifications_verification.cjs` 16/16, `run_menu_settings_phase5_verification.cjs` 20/20, `run_menu_settings_phase6_verification.cjs` 21/21) and production build (`npm.cmd run build`) passed with 0 errors.
 
 
 
