@@ -111,11 +111,21 @@
       "نور الدين": "Nour El-Deen",
       "سلمى حسن": "Salma Hassan",
       "محمود عادل": "Mahmoud Adel",
-      "هدى مصطفى": "Hoda Mostafa"
+      "هدى مصطفى": "Hoda Mostafa",
+      "أحمد سمير": "Ahmed Samir",
+      "ندى حسن": "Nada Hassan",
+      "طارق نبيل": "Tarek Nabil",
+      "مريم عماد": "Mariam Emad",
+      "زياد وليد": "Ziad Waleed",
+      "ياسمين أشرف": "Yasmin Ashraf",
+      "رامي فؤاد": "Ramy Fouad",
+      "دينا شريف": "Dina Sherif"
     },
     "notes": {
       "الرجاء تسليم الأكل ساخناً": "Please serve food hot",
-      "بدون شطة من فضلك": "No spicy sauce please"
+      "بدون شطة من فضلك": "No spicy sauce please",
+      "إضافة مناديل وصوص إضافي": "Extra napkins and sauce please",
+      "بدون بصل من فضلك": "No onions please"
     }
   }
 }

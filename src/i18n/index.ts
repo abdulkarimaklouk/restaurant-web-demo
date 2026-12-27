@@ -7,12 +7,14 @@ import arOrders from './locales/ar/orders.json';
 import arSettings from './locales/ar/settings.json';
 import arMenu from './locales/ar/menu.json';
 import arAnalytics from './locales/ar/analytics.json';
+import arDemo from './locales/ar/demo.json';
 
 import enCommon from './locales/en/common.json';
 import enOrders from './locales/en/orders.json';
 import enSettings from './locales/en/settings.json';
 import enMenu from './locales/en/menu.json';
 import enAnalytics from './locales/en/analytics.json';
+import enDemo from './locales/en/demo.json';
 
 export const STORAGE_KEY_LANGUAGE = 'app_language';
 export const DEFAULT_LANGUAGE: AppLanguage = 'ar';
@@ -47,6 +49,7 @@ i18n
         settings: arSettings,
         menu: arMenu,
         analytics: arAnalytics,
+        demo: arDemo,
       },
       en: {
         common: enCommon,
@@ -54,12 +57,13 @@ i18n
         settings: enSettings,
         menu: enMenu,
         analytics: enAnalytics,
+        demo: enDemo,
       },
     },
     lng: initialLanguage,
     fallbackLng: DEFAULT_LANGUAGE,
     defaultNS: 'common',
-    ns: ['common', 'orders', 'settings', 'menu', 'analytics'],
+    ns: ['common', 'orders', 'settings', 'menu', 'analytics', 'demo'],
     interpolation: {
       escapeValue: false,
     },

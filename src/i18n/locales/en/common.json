@@ -10,6 +10,8 @@
     "orders": "Orders",
     "menu": "Menu",
     "analytics": "Analytics",
+    "demo": "Demo",
+    "demoAria": "Demo Tools",
     "settings": "Settings",
     "mainNavAria": "Main navigation bar",
     "newOrdersBadge": "{{count}} new orders",

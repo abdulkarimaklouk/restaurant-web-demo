@@ -10,6 +10,8 @@
     "orders": "الطلبات",
     "menu": "القائمة",
     "analytics": "التحليلات",
+    "demo": "العرض",
+    "demoAria": "أدوات العرض",
     "settings": "الإعدادات",
     "mainNavAria": "شريط التنقل الرئيسي",
     "newOrdersBadge": "{{count}} طلبات جديدة",

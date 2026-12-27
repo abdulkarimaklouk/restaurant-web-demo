@@ -1,0 +1,65 @@
+{
+  "pageTitle": "Demo Tools",
+  "pageBadge": "Prototype",
+  "demoNotice": "Local presentation demo only • All orders, receipts, and loyalty coins are fictional",
+  "stats": {
+    "ariaLabel": "Current demo snapshot",
+    "totalOrders": "Total Orders",
+    "pendingOrders": "Pending Payment",
+    "availableItems": "Available Items"
+  },
+  "disclaimer": {
+    "title": "Demo Environment Scope",
+    "desc": "All controls run locally in the browser with zero backend, real InstaPay verification, or stored financial balances."
+  },
+  "simulate": {
+    "sectionTitle": "Simulate Incoming Order",
+    "badge": "Instant",
+    "desc": "Creates a fictional order in \"Awaiting Payment\" using only currently available menu items and a unique 12-digit mock InstaPay reference.",
+    "btn": "Simulate New Order",
+    "closedBlockedTitle": "Simulation paused while restaurant is closed",
+    "closedBlockedDesc": "Working-hours sync is enabled and the restaurant is currently closed. Open the restaurant or disable sync in Menu Settings to simulate orders.",
+    "noItemsBlockedTitle": "No available menu items",
+    "noItemsBlockedDesc": "Enable at least one item in the Menu screen before simulating a new order.",
+    "lastCreatedTitle": "Latest Simulated Order",
+    "refLabel": "InstaPay Ref",
+    "viewOrderBtn": "Inspect Order"
+  },
+  "sound": {
+    "sectionTitle": "Audio & Visual Alerts",
+    "title": "New Order Alert Sound",
+    "desc": "Play a short local browser-generated chime when a simulated order arrives—no external services or device permissions.",
+    "statusEnabled": "Enabled",
+    "statusDisabled": "Muted",
+    "toggleAria": "Toggle new order alert sound",
+    "testBtn": "Test Sound",
+    "visualBannerNote": "This web prototype uses a clear visual in-app banner instead of native mobile haptic feedback."
+  },
+  "reset": {
+    "sectionTitle": "Reset Demo Data",
+    "desc": "Restore the original 10 seed orders, default menu items, restaurant details, working hours, and alert settings back to initial state.",
+    "btn": "Reset Demo Data",
+    "dialogTitle": "Confirm Demo Data Reset",
+    "dialogDesc": "This will clear simulated orders and any edits made to the menu or restaurant details, restoring the original 10 seed orders and default dataset. Continue?",
+    "confirmBtn": "Yes, Reset Data",
+    "cancelBtn": "Cancel",
+    "closeAria": "Close confirmation dialog"
+  },
+  "banner": {
+    "badge": "New Order Alert",
+    "title": "New order {{orderNumber}} received",
+    "subtitle": "{{student}} • {{itemsText}} • {{total}}",
+    "viewBtn": "View Order",
+    "dismissAria": "Dismiss new order alert"
+  },
+  "toasts": {
+    "simulatedSuccess": "Simulated order {{orderNumber}} created and added to Awaiting Payment",
+    "noAvailableItems": "Cannot simulate order: no menu items are currently available",
+    "closedBlocked": "Simulation paused: order acceptance is closed outside working hours",
+    "soundEnabled": "New order alert sound enabled",
+    "soundDisabled": "New order alert sound muted",
+    "soundTestPlayed": "Played test alert chime",
+    "soundUnavailable": "Local browser audio is currently unavailable",
+    "resetSuccess": "All demo data has been restored to the original seed state"
+  }
+}
