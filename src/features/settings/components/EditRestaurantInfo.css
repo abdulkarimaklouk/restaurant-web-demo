@@ -111,7 +111,7 @@
   align-items: flex-start;
   gap: 10px;
   padding: 10px 12px;
-  background-color: rgba(241, 245, 249, 0.6);
+  background-color: var(--color-notice-bg);
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-card);
 }
@@ -214,6 +214,30 @@
 .form-text-input::placeholder {
   color: var(--color-text-muted);
   font-size: 13px;
+}
+
+.edit-info-view .form-field-group.has-error .form-text-input {
+  border-color: var(--color-crimson);
+  background-color: var(--color-crimson-light);
+}
+
+.edit-info-view .form-field-group.has-error .form-text-input:focus {
+  border-color: var(--color-crimson);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+
+.info-field-error {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--color-crimson);
+  line-height: 1.35;
+}
+
+.info-error-icon {
+  flex-shrink: 0;
 }
 
 /* Form Action Buttons */

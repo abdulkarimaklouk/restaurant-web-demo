@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { ToastProps } from '../../components/ui/Toast';
 import { useRestaurantProfileStore } from '../../data/restaurantProfileStore';
+import { useRestaurantInfoStore } from '../../data/restaurantInfoStore';
 import { useWorkingHoursStore } from '../../data/workingHoursStore';
 import { useNotificationsStore } from '../../data/notificationsStore';
 import { useTheme } from '../../data/themeStore';
@@ -109,6 +110,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
 }) => {
   const { t, i18n } = useTranslation('settings');
   const { profile } = useRestaurantProfileStore();
+  const { info: restaurantInfo, hasCustomInfo } = useRestaurantInfoStore();
   const { getEffectiveStatus, getTodaySummary } = useWorkingHoursStore();
   const { preferences: notificationPreferences } = useNotificationsStore();
   const { theme } = useTheme();
@@ -320,7 +322,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <SettingsRow
               icon={<Building2 size={17} strokeWidth={2} />}
               title={t('restaurant.infoTitle')}
-              subtitle={t('restaurant.infoSubtitle')}
+              subtitle={hasCustomInfo ? restaurantInfo.address : t('restaurant.infoSubtitle')}
               onClick={() => setIsEditingInfo(true)}
             />
             <SettingsRow
